@@ -41,6 +41,11 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   const name = input.value.trim();
   if (!name) return;
+  if (tasks.some(task => task.name.toLowerCase() === name.toLowerCase())) {
+    status.textContent = 'That task is already on the list.';
+    input.focus();
+    return;
+  }
   tasks.push({ name, done: false });
   status.textContent = 'Task added.';
   persist();
